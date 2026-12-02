@@ -1,11 +1,11 @@
 # Phishing URL Detection
 
-A machine learning classification project that detects phishing websites (`1`) versus legitimate websites (`0`) using 10,000 URLs and 15 structural/domain indicators. Built with Python (`pandas`, `scikit-learn`, `matplotlib`) to combine statistical interpretability (Odds Ratios) with predictive evaluation.
+A machine learning classification project that detects phishing websites (`1`) versus legitimate websites (`0`) using 10,000 URLs and 15 structural/domain indicators. Built with Python (`pandas`, `scikit-learn`, `matplotlib`) to combine statistical interpretability (Odds Ratios) with predictive model benchmarking.
 
 ## Project Highlights
 * **Dataset:** 10,000 balanced URLs (5,000 legitimate, 5,000 phishing) with zero missing values.
 * **Top Risk Signals:** Domains using hyphens (`Prefix/Suffix`) increase phishing odds by **36.8x**, `@` symbols by **15.3x**, and raw IP addresses by **14.3x**.
-* **Test Performance:** Achieved **79.75% Accuracy**, **0.8742 ROC-AUC**, and **93% Phishing Precision** on 2,000 unseen test URLs.
+* **Model Upgrade:** Upgraded from a Logistic Regression baseline (`79.75%` Accuracy, `64.6%` Recall) to a **Random Forest** classifier, boosting test performance to **86.70% Accuracy**, **79.90% Phishing Recall**, and **0.9254 ROC-AUC**.
 
 ---
 
@@ -14,6 +14,7 @@ A machine learning classification project that detects phishing websites (`1`) v
 * `02_feature_exploration.py` — Compares feature rates between classes, flags zero-variance columns (`https_Domain`), and exports `step2_phishing_features.png`.
 * `03_logistic_regression.py` — Splits data (80% train / 20% test), trains a Binary Logistic Regression model, and computes Odds Ratios.
 * `04_model_evaluation.py` — Evaluates test accuracy, precision, recall, and ROC-AUC, and exports `step4_confusion_matrix.png`.
+* `05_model_comparison.py` — Benchmarks Logistic Regression against Random Forest (100 trees) on 2,000 unseen test URLs and exports `step5_model_comparison.png`.
 
 ---
 
@@ -30,14 +31,14 @@ A machine learning classification project that detects phishing websites (`1`) v
 
 ![Top Phishing Features](step2_phishing_features.png)
 
-### 2. Model Evaluation (2,000 Unseen Test URLs)
-| Class | Precision | Recall | F1-Score | Support | Key Takeaway |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Legitimate (`0`)** | 0.73 | 0.95 | 0.82 | 1,000 | 949 safe URLs correctly allowed (only 51 false alarms) |
-| **Phishing (`1`)** | 0.93 | 0.65 | 0.76 | 1,000 | 93% alert accuracy; catches 646 attacks (354 evaded) |
-| **Weighted Avg** | **0.83** | **0.80** | **0.79** | **2,000** | Strong baseline (`Accuracy = 79.75%`, `ROC-AUC = 0.8742`) |
+### 2. Model Performance Comparison (2,000 Unseen Test URLs)
+| Model | Accuracy | Phishing Precision | Phishing Recall | F1-Score | ROC-AUC | Key Takeaway |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Logistic Regression** | `79.75%` | `92.68%` | `64.60%` | `76.13%` | `0.8742` | High alert precision, but misses 35.4% of attacks |
+| **Random Forest** | **`86.70%`** | **`92.48%`** | **`79.90%`** | **`85.73%`** | **`0.9254`** | Captures +15.3% more attacks without raising false alarms |
 
 ![Confusion Matrix](step4_confusion_matrix.png)
+![Model Comparison](step5_model_comparison.png)
 
 ---
 
@@ -51,3 +52,4 @@ python 01_data_loading_and_audit.py
 python 02_feature_exploration.py
 python 03_logistic_regression.py
 python 04_model_evaluation.py
+python 05_model_comparison.py
